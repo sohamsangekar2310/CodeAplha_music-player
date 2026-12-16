@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Player</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+      <p>Soham's Music Player</p>
+
+  </header>
+  <main class="player">
+
+    <!-- Now playing -->
+    <section class="now-playing">
+      <img id="cover" class="cover" src="" alt="Album cover" />
+      <h1 id="title" class="title">Song title</h1>
+      <p id="artist" class="artist">Artist</p>
+    </section>
+
+    <!-- Progress bar -->
+    <section class="progress-area">
+      <input type="range" id="progress" class="slider" min="0" max="100" value="0" step="0.1" aria-label="Seek" />
+      <div class="times">
+        <span id="current-time">0:00</span>
+        <span id="duration">0:00</span>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <section class="controls">
+      <button id="prev" class="btn" aria-label="Previous song">⏮</button>
+      <button id="play" class="btn btn-play" aria-label="Play">▶</button>
+      <button id="next" class="btn" aria-label="Next song">⏭</button>
+    </section>
+
+    <!-- Volume + autoplay -->
+    <section class="extras">
+      <label class="volume">
+        <span id="vol-icon" aria-hidden="true">🔊</span>
+        <input type="range" id="volume" class="slider" min="0" max="1" step="0.01" value="0.8" aria-label="Volume" />
+      </label>
+      <label class="autoplay">
+        <input type="checkbox" id="autoplay" checked />
+        Autoplay next
+      </label>
+    </section>
+
+    <!-- Playlist -->
+    <section class="playlist-area">
+      <h2>Playlist</h2>
+      <ul id="playlist" class="playlist"></ul>
+    </section>
+
+    <audio id="audio" preload="metadata"></audio>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
